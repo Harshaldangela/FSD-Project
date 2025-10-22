@@ -1,0 +1,222 @@
+<div class="profile-management-container">
+  <div class="page-header">
+    <h1>Profile Management</h1>
+    <p>Update your personal and academic information</p>
+  </div>
+
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+    <div class="form-section">
+      <h2>Personal Information</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input 
+            type="text" 
+            id="fullName" 
+            formControlName="fullName"
+            [class.error]="profileForm.get('fullName')?.invalid && profileForm.get('fullName')?.touched"
+          />
+          <div *ngIf="profileForm.get('fullName')?.invalid && profileForm.get('fullName')?.touched" class="error-message">
+            <small *ngIf="profileForm.get('fullName')?.errors?.['required']">
+              Full name is required.
+            </small>
+            <small *ngIf="profileForm.get('fullName')?.errors?.['minlength']">
+              Full name must be at least 3 characters long.
+            </small>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email"
+            [class.error]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched"
+          />
+          <div *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched" class="error-message">
+            <small *ngIf="profileForm.get('email')?.errors?.['required']">
+              Email is required.
+            </small>
+            <small *ngIf="profileForm.get('email')?.errors?.['email']">
+              Please enter a valid email address.
+            </small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input 
+            type="text" 
+            id="phone" 
+            formControlName="phone"
+            placeholder="+91 9876543210"
+            [class.error]="profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched"
+          />
+          <div *ngIf="profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched" class="error-message">
+            <small *ngIf="profileForm.get('phone')?.errors?.['required']">
+              Phone number is required.
+            </small>
+            <small *ngIf="profileForm.get('phone')?.errors?.['pattern']">
+              Please enter a valid Indian phone number (+91 followed by 10 digits).
+            </small>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="address">Address *</label>
+          <textarea 
+            id="address" 
+            formControlName="address"
+            rows="3"
+            [class.error]="profileForm.get('address')?.invalid && profileForm.get('address')?.touched"
+          ></textarea>
+          <div *ngIf="profileForm.get('address')?.invalid && profileForm.get('address')?.touched" class="error-message">
+            <small *ngIf="profileForm.get('address')?.errors?.['required']">
+              Address is required.
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-section">
+      <h2>Academic Information</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="enrollmentNo">Enrollment Number *</label>
+          <input 
+            type="text" 
+            id="enrollmentNo" 
+            formControlName="enrollmentNo"
+            [class.error]="profileForm.get('enrollmentNo')?.invalid && profileForm.get('enrollmentNo')?.touched"
+          />
+          <div *ngIf="profileForm.get('enrollmentNo')?.invalid && profileForm.get('enrollmentNo')?.touched" class="error-message">
+            <small *ngIf="profileForm.get('enrollmentNo')?.errors?.['required']">
+              Enrollment number is required.
+            </small>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="cgpa">CGPA *</label>
+          <input 
+            type="number" 
+            id="cgpa" 
+            formControlName="cgpa"
+            step="0.01"
+            min="0"
+            max="10"
+            [class.error]="profileForm.get('cgpa')?.invalid && profileForm.get('cgpa')?.touched"
+          />
+          <div *ngIf="profileForm.get('cgpa')?.invalid && profileForm.get('cgpa')?.touched" class="error-message">
+            <small *ngIf="profileForm.get('cgpa')?.errors?.['required']">
+              CGPA is required.
+            </small>
+            <small *ngIf="profileForm.get('cgpa')?.errors?.['min'] || profileForm.get('cgpa')?.errors?.['max']">
+              CGPA must be between 0 and 10.
+            </small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="department">Department *</label>
+          <select 
+            id="department" 
+            formControlName="department"
+            [class.error]="profileForm.get('department')?.invalid && profileForm.get('department')?.touched"
+          >
+            <option value="">Select Department</option>
+            <option *ngFor="let dept of departments" [value]="dept">
+              {{ dept }}
+            </option>
+          </select>
+          <div *ngIf="profileForm.get('department')?.invalid && profileForm.get('department')?.touched" class="error-message">
+            <small *ngIf="profileForm.get('department')?.errors?.['required']">
+              Department is required.
+            </small>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="year">Year *</label>
+          <select 
+            id="year" 
+            formControlName="year"
+            [class.error]="profileForm.get('year')?.invalid && profileForm.get('year')?.touched"
+          >
+            <option value="">Select Year</option>
+            <option *ngFor="let yr of years" [value]="yr">
+              {{ yr }}
+            </option>
+          </select>
+          <div *ngIf="profileForm.get('year')?.invalid && profileForm.get('year')?.touched" class="error-message">
+            <small *ngIf="profileForm.get('year')?.errors?.['required']">
+              Year is required.
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-section">
+      <h2>Skills & Resume</h2>
+      
+      <div class="form-group">
+        <label for="skills">Skills *</label>
+        <div class="skills-container">
+          <input 
+            type="text" 
+            id="skills" 
+            formControlName="skills"
+            placeholder="Enter skills separated by commas"
+            [class.error]="profileForm.get('skills')?.invalid && profileForm.get('skills')?.touched"
+          />
+          <button type="button" class="btn-add-skill" (click)="addSkill()">
+            <i class="fas fa-plus"></i> Add Skill
+          </button>
+        </div>
+        <div *ngIf="profileForm.get('skills')?.invalid && profileForm.get('skills')?.touched" class="error-message">
+          <small *ngIf="profileForm.get('skills')?.errors?.['required']">
+            At least one skill is required.
+          </small>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="resume">Upload Resume</label>
+        <div class="file-upload">
+          <input 
+            type="file" 
+            id="resume" 
+            accept=".pdf,.doc,.docx"
+            (change)="onFileSelected($event)"
+          />
+          <label for="resume" class="file-label">
+            <i class="fas fa-cloud-upload-alt"></i> Choose File
+          </label>
+          <span class="file-name" *ngIf="profileData.resume">
+            {{ profileData.resume.name }}
+          </span>
+        </div>
+        <p class="file-hint">Accepted formats: PDF, DOC, DOCX (Max size: 5MB)</p>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        <i class="fas fa-times"></i> Cancel
+      </button>
+      <button type="submit" class="btn-save" [disabled]="profileForm.invalid || isSubmitting">
+        <span *ngIf="!isSubmitting"><i class="fas fa-save"></i> Save Changes</span>
+        <span *ngIf="isSubmitting"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+      </button>
+    </div>
+  </form>
+</div>

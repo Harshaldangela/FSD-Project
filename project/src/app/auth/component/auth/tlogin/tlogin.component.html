@@ -1,0 +1,97 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <!-- <img src="assets/img/tcet-logo.png" alt="TCET Logo" class="logo"> -->
+      <h2>Faculty Login</h2>
+      <p>Access your faculty dashboard</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Username/Email</label>
+        <input
+          type="text"
+          id="username"
+          formControlName="username"
+          placeholder="Enter your username or email"
+          [class.invalid]="
+            loginForm.get('username')?.invalid &&
+            loginForm.get('username')?.touched
+          "
+        />
+        <div
+          *ngIf="
+            loginForm.get('username')?.invalid &&
+            loginForm.get('username')?.touched
+          "
+          class="error-message"
+        >
+          <span *ngIf="loginForm.get('username')?.errors?.['required']">
+            Username is required
+          </span>
+          <span *ngIf="loginForm.get('username')?.errors?.['minlength']">
+            Minimum 6 characters required
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-input-container">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            formControlName="password"
+            placeholder="Enter your password"
+            [class.invalid]="
+              loginForm.get('password')?.invalid &&
+              loginForm.get('password')?.touched
+            "
+          />
+          <span class="toggle-password" (click)="togglePasswordVisibility()">
+            {{ showPassword ? "👁️" : "👁️‍🗨️" }}
+          </span>
+        </div>
+        <div
+          *ngIf="
+            loginForm.get('password')?.invalid &&
+            loginForm.get('password')?.touched
+          "
+          class="error-message"
+        >
+          <span *ngIf="loginForm.get('password')?.errors?.['required']">
+            Password is required
+          </span>
+          <span *ngIf="loginForm.get('password')?.errors?.['minlength']">
+            Minimum 8 characters required
+          </span>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <div class="remember-me">
+          <input type="checkbox" id="rememberMe" formControlName="rememberMe" />
+          <label for="rememberMe">Remember me</label>
+        </div>
+        <a class="forgot-password">Forgot password?</a>
+      </div>
+
+      <button
+        type="submit"
+        class="login-button"
+        [disabled]="loginForm.invalid || isLoading"
+      >
+        <span *ngIf="!isLoading">Login</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+      </button>
+
+      <div *ngIf="errorMessage" class="login-error">
+        <i class="icon-warning"></i> {{ errorMessage }}
+      </div>
+
+      <div class="login-footer">
+        <p>Don't have an account? <a routerLink="/auth/teacher-signup">Sign up</a></p>
+      </div>
+    </form>
+  </div>
+</div>

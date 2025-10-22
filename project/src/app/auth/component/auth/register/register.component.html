@@ -1,0 +1,35 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="register-header">
+      <h2>Create Account</h2>
+      <p>Join our placement portal</p>
+    </div>
+
+    <div *ngIf="!selectedRole" class="role-selection">
+      <h3>Select Your Role</h3>
+      <div class="role-options">
+        <div class="role-card" (click)="selectRole('student')">
+          <div class="role-icon">🎓</div>
+          <h4>Student</h4>
+          <p>Access internships, job offers, and training programs</p>
+        </div>
+        
+        <div class="role-card" (click)="selectRole('teacher')">
+          <div class="role-icon">👨‍🏫</div>
+          <h4>Faculty</h4>
+          <p>Manage student placements and company interactions</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedRole" class="role-confirmation">
+      <h3>You've selected: {{ selectedRole === 'student' ? 'Student' : 'Faculty' }}</h3>
+      <p>Proceed to create your {{ selectedRole === 'student' ? 'student' : 'faculty' }} account</p>
+      
+      <div class="confirmation-buttons">
+        <button class="btn-secondary" (click)="goBack()">Change Role</button>
+        <button class="btn-primary" (click)="proceedToSignup()">Continue</button>
+      </div>
+    </div>
+  </div>
+</div>

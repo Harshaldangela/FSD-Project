@@ -1,0 +1,114 @@
+<div class="application-tracking-container">
+  <div class="page-header">
+    <h1>Application Tracking</h1>
+    <p>Monitor the status of your job and internship applications</p>
+  </div>
+
+  <div class="application-controls">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input 
+        type="text" 
+        placeholder="Search applications..." 
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <select [(ngModel)]="filterStatus" (change)="applyFilters()">
+        <option *ngFor="let option of statusOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+      
+      <select [(ngModel)]="filterType" (change)="applyFilters()">
+        <option *ngFor="let option of typeOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div class="application-stats">
+    <div class="stat-item">
+      <span class="stat-number">{{ getTotalCount() }}</span>
+      <span class="stat-label">Total Applications</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ getStatusCount('pending') }}</span>
+      <span class="stat-label">Pending</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ getStatusCount('shortlisted') + getStatusCount('interview') }}</span>
+      <span class="stat-label">In Progress</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ getStatusCount('accepted') }}</span>
+      <span class="stat-label">Accepted</span>
+    </div>
+  </div>
+
+  <div class="applications-list">
+    <div 
+      class="application-card {{ getStatusClass(application.status) }} {{ getTypeClass(application.type) }}"
+      *ngFor="let application of filteredApplications"
+    >
+      <div class="application-header">
+        <div class="company-info">
+          <h3>{{ application.company }}</h3>
+          <p class="position">{{ application.position }}</p>
+        </div>
+        
+        <div class="application-meta">
+          <span class="application-type {{ getTypeClass(application.type) }}">
+            {{ application.type }}
+          </span>
+          <span class="application-date">
+            <i class="fas fa-calendar"></i> Applied: {{ application.appliedDate }}
+          </span>
+        </div>
+      </div>
+      
+      <div class="application-body">
+        <div class="status-section">
+          <div class="status-indicator {{ getStatusClass(application.status) }}"></div>
+          <div class="status-info">
+            <span class="status-text">{{ getStatusText(application.status) }}</span>
+            <span class="last-updated">Last updated: {{ application.lastUpdated }}</span>
+          </div>
+        </div>
+        
+        <div class="timeline-section">
+          <div class="timeline-item">
+            <span class="timeline-label">Expected Response:</span>
+            <span class="timeline-date">{{ application.expectedResponse }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="application-actions">
+        <button 
+          class="btn-view" 
+          (click)="viewApplicationDetails(application.id)"
+        >
+          <i class="fas fa-eye"></i> View Details
+        </button>
+        
+        <button 
+          class="btn-withdraw" 
+          *ngIf="application.status === 'pending'"
+          (click)="withdrawApplication(application.id)"
+        >
+          <i class="fas fa-times"></i> Withdraw
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-applications" *ngIf="filteredApplications.length === 0">
+    <i class="fas fa-file-alt fa-3x"></i>
+    <h3>No applications found</h3>
+    <p>There are no applications matching your current filters</p>
+  </div>
+</div>

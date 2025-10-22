@@ -1,0 +1,29 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="quick-links">
+      <h3>Quick Links</h3>
+      <div class="links-container">
+        <ng-container *ngFor="let link of quickLinks; let last = last">
+          <a
+            *ngIf="!link.external"
+            [routerLink]="link.path"
+            routerLinkActive="active"
+          >
+            {{ link.name }}
+          </a>
+          <a *ngIf="link.external" [href]="link.path" target="_blank">
+            {{ link.name }}
+          </a>
+          <span *ngIf="!last"> | </span>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>
+        Copyright © {{ currentYear }} TCET | All rights reserved | Official
+        Website Of Thakur College Of Engineering And Technology
+      </p>
+    </div>
+  </div>
+</footer>

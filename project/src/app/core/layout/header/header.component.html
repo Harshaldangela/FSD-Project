@@ -1,0 +1,48 @@
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo-container">
+      <h1>THAKUR COLLEGE OF ENGINEERING & TECHNOLOGY</h1>
+      <p class="subtitle">
+        (Autonomous Institute Affiliated to University of Mumbai, Approved by
+        AICTE & Govt. of Maharashtra)
+      </p>
+    </div>
+
+    <div class="auth-buttons">
+      <!-- Login Button with Dropdown -->
+      <div class="dropdown">
+        <button class="auth-button" (click)="toggleLoginDropdown()">
+          Login
+          <span class="dropdown-arrow">▼</span>
+        </button>
+        <div class="dropdown-content" *ngIf="showLoginDropdown">
+          <a routerLink="/auth/slogin">Student Login</a>
+          <a routerLink="/auth/tlogin">Teacher Login</a>
+        </div>
+      </div>
+
+      <!-- Signup Button with Dropdown -->
+      <div class="dropdown">
+        <button class="auth-button" (click)="toggleSignupDropdown()">
+          Signup
+          <span class="dropdown-arrow">▼</span>
+        </button>
+        <div class="dropdown-content" *ngIf="showSignupDropdown">
+          <a routerLink="/auth/student-signup">Student Signup</a>
+          <a routerLink="/auth/teacher-signup">Teacher Signup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accreditations">
+    <p>
+      • Institute Accredited by National Assessment and Accreditation Council
+      (NAAC), Bangalore
+    </p>
+    <p>
+      • ISO 9001 : 2015 Certified • Accredited Programmes by National Board of
+      Accreditation, New Delhi
+    </p>
+  </div>
+</header>

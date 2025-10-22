@@ -1,0 +1,108 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>Welcome Back</h2>
+      <p>Please sign in to your account</p>
+    </div>
+
+    <form [formGroup]="myForm" (ngSubmit)="submitLogin()" class="login-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user"></i>
+          <input 
+            id="name" 
+            formControlName="name" 
+            placeholder="Enter your full name"
+            [class.error]="myForm.get('name')?.invalid && myForm.get('name')?.touched"
+          />
+        </div>
+        <div *ngIf="myForm.get('name')?.invalid && myForm.get('name')?.touched" class="error-message">
+          <small *ngIf="myForm.get('name')?.errors?.['required']">
+            <i class="fas fa-exclamation-circle"></i> Name is required.
+          </small>
+          <small *ngIf="myForm.get('name')?.errors?.['minlength']">
+            <i class="fas fa-exclamation-circle"></i> Name must be at least 3 characters long.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope"></i>
+          <input 
+            id="email" 
+            formControlName="email" 
+            type="email"
+            placeholder="Enter your email"
+            [class.error]="myForm.get('email')?.invalid && myForm.get('email')?.touched"
+          />
+        </div>
+        <div *ngIf="myForm.get('email')?.invalid && myForm.get('email')?.touched" class="error-message">
+          <small *ngIf="myForm.get('email')?.errors?.['required']">
+            <i class="fas fa-exclamation-circle"></i> Email is required.
+          </small>
+          <small *ngIf="myForm.get('email')?.errors?.['email']">
+            <i class="fas fa-exclamation-circle"></i> Please enter a valid email address.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock"></i>
+          <input 
+            id="password" 
+            type="password" 
+            formControlName="password" 
+            placeholder="Enter your password"
+            [class.error]="myForm.get('password')?.invalid && myForm.get('password')?.touched"
+          />
+          <i class="fas fa-eye toggle-password" (click)="togglePasswordVisibility()"></i>
+        </div>
+        <div *ngIf="myForm.get('password')?.invalid && myForm.get('password')?.touched" class="error-message">
+          <small *ngIf="myForm.get('password')?.errors?.['required']">
+            <i class="fas fa-exclamation-circle"></i> Password is required.
+          </small>
+          <small *ngIf="myForm.get('password')?.errors?.['minlength']">
+            <i class="fas fa-exclamation-circle"></i> Password must be at least 6 characters long.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <div class="remember-me">
+          <input type="checkbox" id="remember" />
+          <label for="remember">Remember me</label>
+        </div>
+        <a href="#" class="forgot-password">Forgot Password?</a>
+      </div>
+
+      <button type="submit" [disabled]="myForm.invalid" class="login-btn">
+        <span *ngIf="!isSubmitting">Sign In</span>
+        <span *ngIf="isSubmitting"><i class="fas fa-spinner fa-spin"></i> Signing In...</span>
+      </button>
+
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+      <div class="social-login">
+        <button type="button" class="social-btn google">
+          <i class="fab fa-google"></i> Google
+        </button>
+        <button type="button" class="social-btn facebook">
+          <i class="fab fa-facebook-f"></i> Facebook
+        </button>
+      </div>
+
+      <div class="signup-link">
+        <p>Don't have an account? <a routerLink="/auth/student-signup">Sign up</a></p>
+        <p>Are you a registered student? <a routerLink="/auth/slogin">Student Login</a></p>
+      </div>
+    </form>
+  </div>
+</div>
+```

@@ -1,0 +1,177 @@
+<div class="hero-section">
+  <div class="hero-content">
+    <h1>TCET Placement Portal</h1>
+    <p>Your gateway to successful career opportunities</p>
+    <div class="cta-buttons">
+      <button class="btn btn-primary" (click)="navigateToLogin()">Student Login</button>
+      <button class="btn btn-secondary" (click)="navigateToTeacherLogin()">Faculty Login</button>
+    </div>
+  </div>
+</div>
+
+<div class="placements-container">
+  <div class="sidebar">
+    <h2>Placement Portal</h2>
+    <ul>
+      <li
+        *ngFor="let section of sections"
+        [class.active]="activeSection === section.id"
+        (click)="activeSection = section.id"
+      >
+        {{ section.title }}
+      </li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <section *ngIf="activeSection === 'about'" id="about">
+      <h2>About Placement</h2>
+      <p>
+        TCET has an enviable record in placement of students. The institute has
+        been accredited by major companies like Infosys, Tata Consultancy
+        Services, Accenture, iGate and Tech-Mahindra etc.
+      </p>
+      <p>
+        At present more than 200 companies are visiting for campus recruitment
+        every year and almost all eligible students are placed through campus.
+        Special efforts are also taken to place the non-eligible students.
+      </p>
+      
+      <div class="stats-container">
+        <div class="stat-card">
+          <h3>200+</h3>
+          <p>Companies Visiting Annually</p>
+        </div>
+        <div class="stat-card">
+          <h3>95%</h3>
+          <p>Placement Rate</p>
+        </div>
+        <div class="stat-card">
+          <h3>15LPA</h3>
+          <p>Highest Package Offered</p>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="activeSection === 'internship'" id="internship">
+      <h2>Placement Linkage Internship</h2>
+      <p>Internship opportunities with leading companies to gain real-world experience and enhance your skills.</p>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Summer Internships</h3>
+          <p>6-8 weeks industry exposure during summer break</p>
+        </div>
+        <div class="feature-card">
+          <h3>Winter Internships</h3>
+          <p>4-6 weeks specialized training programs</p>
+        </div>
+        <div class="feature-card">
+          <h3>Research Projects</h3>
+          <p>Opportunities to work on cutting-edge research</p>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="activeSection === 'guidelines'" id="guidelines">
+      <h2>Placement Guidelines</h2>
+      <div class="guidelines-list">
+        <div class="guideline-item">
+          <h3>Eligibility Criteria</h3>
+          <ul>
+            <li>Minimum 60% aggregate in graduation</li>
+            <li>No pending backlogs</li>
+            <li>Good academic and co-curricular record</li>
+          </ul>
+        </div>
+        <div class="guideline-item">
+          <h3>Registration Process</h3>
+          <ol>
+            <li>Create account on placement portal</li>
+            <li>Complete profile with academic details</li>
+            <li>Upload resume and certificates</li>
+            <li>Apply for interested positions</li>
+          </ol>
+        </div>
+        <div class="guideline-item">
+          <h3>Selection Procedure</h3>
+          <ul>
+            <li>Pre-placement Talk (PPT)</li>
+            <li>Aptitude Test/Written Exam</li>
+            <li>Technical Interview</li>
+            <li>HR Interview</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="activeSection === 'notification'" id="notification">
+      <h2>Notifications & Announcements</h2>
+      <div class="notification-list">
+        <div class="notification-item">
+          <h4>New Company Registration - Microsoft</h4>
+          <p>Date: 15th October 2025 | Last Date: 10th November 2025</p>
+        </div>
+        <div class="notification-item">
+          <h4>Internship Fair 2025</h4>
+          <p>Date: 5th November 2025 | Venue: Main Auditorium</p>
+        </div>
+        <div class="notification-item">
+          <h4>Resume Writing Workshop</h4>
+          <p>Date: 20th October 2025 | Time: 2:00 PM - 4:00 PM</p>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="activeSection === 'statistics'" id="statistics">
+      <h2>Placement Statistics</h2>
+      <div class="chart-placeholder">
+        <p>Placement statistics visualization will appear here</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <h3>2024-25</h3>
+            <p>95% Placement Rate</p>
+          </div>
+          <div class="stat-box">
+            <h3>2023-24</h3>
+            <p>92% Placement Rate</p>
+          </div>
+          <div class="stat-box">
+            <h3>2022-23</h3>
+            <p>89% Placement Rate</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="activeSection === 'recruiters'" id="recruiters">
+      <h2>Major Recruiters</h2>
+      <div class="recruiters-grid">
+        <div class="recruiter-logo">Infosys</div>
+        <div class="recruiter-logo">TCS</div>
+        <div class="recruiter-logo">Accenture</div>
+        <div class="recruiter-logo">Microsoft</div>
+        <div class="recruiter-logo">Google</div>
+        <div class="recruiter-logo">Amazon</div>
+        <div class="recruiter-logo">Wipro</div>
+        <div class="recruiter-logo">Tech Mahindra</div>
+      </div>
+    </section>
+
+    <div class="contact-info">
+      <h3>Thakur College Of Engineering And Technology</h3>
+      <p>
+        <strong>Address:</strong> A-Block, Thakur Educational Campus,
+        Shyamnarayan Thakur Marg, Thakur Village, Kandivalli(E), Mumbai - 400101.
+      </p>
+      <p>
+        <strong>Phone:</strong> 022 - 28461891 / 022 - 67308000, 67308106 / 07
+      </p>
+      <p><strong>Fax:</strong> 022 - 28461890</p>
+      <p><strong>E-Mail:</strong> teet.org</p>
+      <p>
+        <strong>Websites:</strong> www.tcetmumbai.in, www.thakureducation.org
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,211 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <div class="signup-header">
+      <h2>Teacher Registration</h2>
+      <p>Create your teacher account</p>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <!-- Username Field -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          formControlName="username"
+          placeholder="Choose a username (min 4 chars)"
+          [class.invalid]="
+            signupForm.get('username')?.invalid &&
+            signupForm.get('username')?.touched
+          "
+        />
+        <div
+          *ngIf="
+            signupForm.get('username')?.invalid &&
+            signupForm.get('username')?.touched
+          "
+          class="error-message"
+        >
+          <span *ngIf="signupForm.get('username')?.errors?.['required']"
+            >Username is required</span
+          >
+          <span *ngIf="signupForm.get('username')?.errors?.['minlength']"
+            >Minimum 4 characters</span
+          >
+        </div>
+      </div>
+
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          placeholder="Enter your full name"
+          [class.invalid]="
+            signupForm.get('name')?.invalid && signupForm.get('name')?.touched
+          "
+        />
+        <div
+          *ngIf="
+            signupForm.get('name')?.invalid && signupForm.get('name')?.touched
+          "
+          class="error-message"
+        >
+          Full name is required
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          [class.invalid]="
+            signupForm.get('email')?.invalid && signupForm.get('email')?.touched
+          "
+        />
+        <div
+          *ngIf="
+            signupForm.get('email')?.invalid && signupForm.get('email')?.touched
+          "
+          class="error-message"
+        >
+          <span *ngIf="signupForm.get('email')?.errors?.['required']"
+            >Email is required</span
+          >
+          <span *ngIf="signupForm.get('email')?.errors?.['email']"
+            >Please enter a valid email</span
+          >
+        </div>
+      </div>
+
+      <!-- Subject Field -->
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input
+          type="text"
+          id="subject"
+          formControlName="subject"
+          placeholder="Enter your subject"
+          [class.invalid]="
+            signupForm.get('subject')?.invalid &&
+            signupForm.get('subject')?.touched
+          "
+        />
+        <div
+          *ngIf="
+            signupForm.get('subject')?.invalid &&
+            signupForm.get('subject')?.touched
+          "
+          class="error-message"
+        >
+          <span *ngIf="signupForm.get('subject')?.errors?.['required']"
+            >Subject is required</span
+          >
+        </div>
+      </div>
+
+      <!-- Password Fields -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="Create a password (min 8 characters)"
+            [class.invalid]="
+              signupForm.get('password')?.invalid &&
+              signupForm.get('password')?.touched
+            "
+          />
+          <div
+            *ngIf="
+              signupForm.get('password')?.invalid &&
+              signupForm.get('password')?.touched
+            "
+            class="error-message"
+          >
+            <span *ngIf="signupForm.get('password')?.errors?.['required']"
+              >Password is required</span
+            >
+            <span *ngIf="signupForm.get('password')?.errors?.['minlength']"
+              >Minimum 8 characters required</span
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            placeholder="Confirm your password"
+            [class.invalid]="
+              signupForm.get('confirmPassword')?.invalid &&
+              signupForm.get('confirmPassword')?.touched
+            "
+          />
+          <div
+            *ngIf="signupForm.get('confirmPassword')?.errors?.['mismatch']"
+            class="error-message"
+          >
+            Passwords do not match
+          </div>
+        </div>
+      </div>
+
+      <!-- Terms Agreement -->
+      <div class="form-group terms-group">
+        <input
+          type="checkbox"
+          id="agreeToTerms"
+          formControlName="agreeToTerms"
+        />
+        <label for="agreeToTerms">
+          I agree to the
+          <a href="/terms" target="_blank">Terms of Service</a> and
+          <a href="/privacy" target="_blank">Privacy Policy</a>
+        </label>
+        <div
+          *ngIf="
+            signupForm.get('agreeToTerms')?.invalid &&
+            signupForm.get('agreeToTerms')?.touched
+          "
+          class="error-message"
+        >
+          You must agree to the terms
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="signup-button"
+        [disabled]="signupForm.invalid || isLoading"
+      >
+        <span *ngIf="!isLoading">Register</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+      </button>
+
+      <!-- Messages -->
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+      </div>
+
+      <!-- Login Link -->
+      <div class="login-link">
+        Already have an account? <a routerLink="/auth/tlogin">Log in</a>
+      </div>
+    </form>
+  </div>
+</div>

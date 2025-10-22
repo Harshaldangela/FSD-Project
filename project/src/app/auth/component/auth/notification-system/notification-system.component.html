@@ -1,0 +1,99 @@
+<div class="notification-system-container">
+  <div class="page-header">
+    <h1>Notifications</h1>
+    <p>Stay updated with the latest announcements and alerts</p>
+  </div>
+
+  <div class="notification-controls">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input 
+        type="text" 
+        placeholder="Search notifications..." 
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <select [(ngModel)]="filterType" (change)="applyFilters()">
+        <option value="all">All Types</option>
+        <option value="info">Information</option>
+        <option value="warning">Warnings</option>
+        <option value="success">Success</option>
+        <option value="event">Events</option>
+      </select>
+      
+      <button class="btn-mark-all" (click)="markAllAsRead()">
+        <i class="fas fa-check-double"></i> Mark All as Read
+      </button>
+    </div>
+  </div>
+
+  <div class="notification-stats">
+    <div class="stat-item">
+      <span class="stat-number">{{ getUnreadCount() }}</span>
+      <span class="stat-label">Unread</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ filteredNotifications.length }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+  </div>
+
+  <div class="notifications-list">
+    <div 
+      class="notification-item {{ getTypeClass(notification.type) }} {{ notification.read ? 'read' : 'unread' }}"
+      *ngFor="let notification of filteredNotifications"
+    >
+      <div class="notification-icon">
+        <i [class]="getTypeIcon(notification.type)"></i>
+      </div>
+      
+      <div class="notification-content">
+        <div class="notification-header">
+          <h3>{{ notification.title }}</h3>
+          <span class="notification-priority priority-{{ notification.priority }}">
+            {{ notification.priority }}
+          </span>
+        </div>
+        
+        <p class="notification-message">{{ notification.message }}</p>
+        
+        <div class="notification-meta">
+          <span class="notification-date">
+            <i class="fas fa-calendar"></i> {{ notification.date }}
+          </span>
+          <span class="notification-time">
+            <i class="fas fa-clock"></i> {{ notification.time }}
+          </span>
+        </div>
+      </div>
+      
+      <div class="notification-actions">
+        <button 
+          class="btn-action" 
+          *ngIf="!notification.read" 
+          (click)="markAsRead(notification.id)"
+          title="Mark as Read"
+        >
+          <i class="fas fa-check"></i>
+        </button>
+        
+        <button 
+          class="btn-action btn-delete" 
+          (click)="deleteNotification(notification.id)"
+          title="Delete"
+        >
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-notifications" *ngIf="filteredNotifications.length === 0">
+    <i class="fas fa-bell-slash fa-3x"></i>
+    <h3>No notifications found</h3>
+    <p>There are no notifications matching your current filters</p>
+  </div>
+</div>
